@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>七星彩生成器 - 中心极限定理版</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    h1 { color: #336699; }
+    .numbers { font-size: 2em; letter-spacing: 10px; margin: 20px 0; }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<h1>七星彩号码生成器</h1>
+<p>使用中心极限定理生成更“合理”的号码</p>
+
+<div class="numbers" id="result">- - - - - - -</div>
+<button onclick="generateNumbers()">生成号码</button>
+
+<script>
+function generateDigit() {
+  // 中心极限定理模拟：多个均匀随机变量求平均
+  let sum = 0;
+  for (let i = 0; i < 12; i++) {
+    sum += Math.random(); // U(0,1)
+  }
+  let z = sum - 6; // 近似标准正态分布
+  let scaled = Math.round(z * 2 + 4.5); // 缩放到0~9范围
+  return Math.max(0, Math.min(9, scaled));
+}
+
+function generateNumbers() {
+  let digits = [];
+  for (let i = 0; i < 7; i++) {
+    digits.push(generateDigit());
+  }
+  document.getElementById("result").textContent = digits.join(" ");
+}
+</script>
+
+</body>
+</html>
